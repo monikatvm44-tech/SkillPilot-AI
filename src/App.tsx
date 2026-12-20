@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { DashboardLayout } from './layouts/DashboardLayout'
 import { LandingPage } from './pages/LandingPage'
@@ -9,13 +10,13 @@ import { AssistantPage } from './pages/dashboard/AssistantPage'
 import { DashboardOverviewPage } from './pages/dashboard/DashboardOverviewPage'
 import { ProfilePage } from './pages/dashboard/ProfilePage'
 import { ProgressPage } from './pages/dashboard/ProgressPage'
-import  RoadmapsPage  from './pages/dashboard/RoadmapsPage'
+import RoadmapsPage from './pages/dashboard/RoadmapsPage'
 import { SettingsPage } from './pages/dashboard/SettingsPage'
 import { TasksPage } from './pages/dashboard/TasksPage'
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/SkillPilot-AI">
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
