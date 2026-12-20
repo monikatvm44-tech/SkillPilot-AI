@@ -1,0 +1,561 @@
+import type {
+  AssistantMessage,
+  LearningTask,
+  RecentActivityItem,
+  Roadmap,
+  SampleUserProfile,
+  SkillBreakdownItem,
+  UpcomingMilestone,
+  WeeklyActivityPoint,
+} from '../types'
+
+export const SAMPLE_USER_PROFILE: SampleUserProfile = {
+  fullName: 'Aarav Mehta',
+  email: 'aarav.mehta@example.com',
+  roleLabel: 'Computer Science Graduate',
+  currentGoal: 'Full-Stack React & TypeScript Readiness',
+  streakDays: 12,
+  weeklyTargetHours: 7,
+  totalHoursLogged: 42.5,
+  joinedDate: 'November 2026',
+}
+
+export const SAMPLE_ROADMAPS: Roadmap[] = [
+  {
+    id: 'roadmap-fullstack-ts',
+    title: 'Modern React & TypeScript Track',
+    category: 'Web Development',
+    goal: 'Prepare for a frontend / full-stack engineering role with typed UI architecture',
+    level: 'Intermediate',
+    progress: 64,
+    completedTasks: 9,
+    totalTasks: 14,
+    durationDays: 60,
+    currentDay: 34,
+    status: 'active',
+    modules: [
+      {
+        id: 'mod-1',
+        weekLabel: 'Weeks 1–2',
+        dayRange: 'Days 1–14',
+        title: 'TypeScript Patterns & Component Architecture',
+        description:
+          'Strict typing, generics, discriminated unions, and composable UI primitives.',
+        status: 'completed',
+        completedTopics: 4,
+        totalTopics: 4,
+        estimatedHours: 12,
+        tasks: [
+          {
+            id: 'mod1-t1',
+            title: 'Model component variants with discriminated union types',
+            durationMinutes: 35,
+            type: 'Practice',
+            completed: true,
+          },
+          {
+            id: 'mod1-t2',
+            title: 'Build reusable generic card and form wrapper primitives',
+            durationMinutes: 45,
+            type: 'Project',
+            completed: true,
+          },
+          {
+            id: 'mod1-t3',
+            title: 'Review strict TypeScript compiler checks & narrowing',
+            durationMinutes: 25,
+            type: 'Quiz',
+            completed: true,
+          },
+        ],
+        resources: [
+          {
+            id: 'res-1',
+            title: 'TypeScript Handbook: Narrowing & Generics',
+            type: 'Docs',
+            duration: '25 min read',
+          },
+          {
+            id: 'res-2',
+            title: 'Composable UI Component Patterns Lab',
+            type: 'Lab',
+            duration: '40 min lab',
+          },
+        ],
+      },
+      {
+        id: 'mod-2',
+        weekLabel: 'Weeks 3–4',
+        dayRange: 'Days 15–28',
+        title: 'State Management, Routing & Form Validation',
+        description:
+          'Client-side nested routing, accessible form state, and persistent local state patterns.',
+        status: 'completed',
+        completedTopics: 3,
+        totalTopics: 3,
+        estimatedHours: 10,
+        tasks: [
+          {
+            id: 'mod2-t1',
+            title: 'Structure nested dashboard routes with React Router layouts',
+            durationMinutes: 40,
+            type: 'Practice',
+            completed: true,
+          },
+          {
+            id: 'mod2-t2',
+            title: 'Implement accessible client-side form validation helpers',
+            durationMinutes: 30,
+            type: 'Practice',
+            completed: true,
+          },
+          {
+            id: 'mod2-t3',
+            title: 'Read: Deriving UI state instead of duplicating effects',
+            durationMinutes: 20,
+            type: 'Reading',
+            completed: true,
+          },
+        ],
+        resources: [
+          {
+            id: 'res-3',
+            title: 'React Router Nested Layouts Guide',
+            type: 'Guide',
+            duration: '20 min read',
+          },
+          {
+            id: 'res-4',
+            title: 'Form Accessibility & Error Messaging Checklist',
+            type: 'Guide',
+            duration: '15 min read',
+          },
+        ],
+      },
+      {
+        id: 'mod-3',
+        weekLabel: 'Weeks 5–6',
+        dayRange: 'Days 29–42',
+        title: 'Accessible Design Systems & Performance',
+        description:
+          'Keyboard accessibility, Tailwind token architecture, memoization, and bundle profiling.',
+        status: 'in_progress',
+        completedTopics: 2,
+        totalTopics: 4,
+        estimatedHours: 12,
+        tasks: [
+          {
+            id: 'mod3-t1',
+            title: 'Audit keyboard focus states across drawers and modals',
+            durationMinutes: 35,
+            type: 'Practice',
+            completed: true,
+          },
+          {
+            id: 'mod3-t2',
+            title: 'Standardize spacing & color tokens in Tailwind v4 theme',
+            durationMinutes: 30,
+            type: 'Practice',
+            completed: true,
+          },
+          {
+            id: 'mod3-t3',
+            title: 'Profile component re-renders and isolate heavy chart wrappers',
+            durationMinutes: 45,
+            type: 'Project',
+            completed: false,
+          },
+          {
+            id: 'mod3-t4',
+            title: 'Checkpoint quiz: ARIA attributes & semantic landmarks',
+            durationMinutes: 15,
+            type: 'Quiz',
+            completed: false,
+          },
+        ],
+        resources: [
+          {
+            id: 'res-5',
+            title: 'WAI-ARIA Authoring Practices for Interactive Widgets',
+            type: 'Docs',
+            duration: '30 min read',
+          },
+          {
+            id: 'res-6',
+            title: 'React Profiler Walkthrough & Render Optimization',
+            type: 'Lab',
+            duration: '35 min lab',
+          },
+        ],
+      },
+      {
+        id: 'mod-4',
+        weekLabel: 'Weeks 7–8',
+        dayRange: 'Days 43–60',
+        title: 'Capstone SaaS Dashboard & Deployment',
+        description:
+          'End-to-end integration architecture, automated component checks, and production build optimization.',
+        status: 'upcoming',
+        completedTopics: 0,
+        totalTopics: 4,
+        estimatedHours: 14,
+        tasks: [
+          {
+            id: 'mod4-t1',
+            title: 'Design API boundary types for roadmap & task persistence',
+            durationMinutes: 40,
+            type: 'Reading',
+            completed: false,
+          },
+          {
+            id: 'mod4-t2',
+            title: 'Build responsive data visualization dashboard module',
+            durationMinutes: 55,
+            type: 'Project',
+            completed: false,
+          },
+          {
+            id: 'mod4-t3',
+            title: 'Write smoke tests for key navigation and form states',
+            durationMinutes: 45,
+            type: 'Practice',
+            completed: false,
+          },
+          {
+            id: 'mod4-t4',
+            title: 'Final production bundle audit & Lighthouse verification',
+            durationMinutes: 30,
+            type: 'Project',
+            completed: false,
+          },
+        ],
+        resources: [
+          {
+            id: 'res-7',
+            title: 'Capstone Specification: SaaS Analytics Workspace',
+            type: 'Project',
+            duration: 'Project brief',
+          },
+          {
+            id: 'res-8',
+            title: 'Vite Code Splitting & Chunk Optimization Docs',
+            type: 'Docs',
+            duration: '20 min read',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'roadmap-python-data',
+    title: 'Applied Python & SQL Foundations',
+    category: 'Data Analytics',
+    goal: 'Strengthen analytical querying, data cleaning, and Python scripting fluency',
+    level: 'Beginner',
+    progress: 33,
+    completedTasks: 2,
+    totalTasks: 6,
+    durationDays: 30,
+    currentDay: 10,
+    status: 'active',
+    modules: [
+      {
+        id: 'mod-py-1',
+        weekLabel: 'Week 1',
+        dayRange: 'Days 1–10',
+        title: 'Python Data Structures & Clean Functions',
+        description: 'Lists, dictionaries, comprehensions, and structured file parsing.',
+        status: 'completed',
+        completedTopics: 2,
+        totalTopics: 2,
+        estimatedHours: 7,
+        tasks: [
+          {
+            id: 'py1-t1',
+            title: 'Parse CSV dataset summaries using Python dictionaries',
+            durationMinutes: 35,
+            type: 'Practice',
+            completed: true,
+          },
+          {
+            id: 'py1-t2',
+            title: 'Refactor data transformation script with pure helper functions',
+            durationMinutes: 30,
+            type: 'Practice',
+            completed: true,
+          },
+        ],
+        resources: [
+          {
+            id: 'res-py-1',
+            title: 'Python Data Structures Quick Reference',
+            type: 'Docs',
+            duration: '20 min read',
+          },
+        ],
+      },
+      {
+        id: 'mod-py-2',
+        weekLabel: 'Weeks 2–3',
+        dayRange: 'Days 11–22',
+        title: 'SQL Joins, Aggregations & Window Functions',
+        description: 'Analytical querying over multi-table relational schemas.',
+        status: 'in_progress',
+        completedTopics: 0,
+        totalTopics: 2,
+        estimatedHours: 8,
+        tasks: [
+          {
+            id: 'py2-t1',
+            title: 'Write cohort retention queries using CTEs and window functions',
+            durationMinutes: 45,
+            type: 'Practice',
+            completed: false,
+          },
+          {
+            id: 'py2-t2',
+            title: 'Build KPI summary table from sample e-commerce schema',
+            durationMinutes: 50,
+            type: 'Project',
+            completed: false,
+          },
+        ],
+        resources: [
+          {
+            id: 'res-py-2',
+            title: 'PostgreSQL Window Functions Interactive Guide',
+            type: 'Guide',
+            duration: '30 min read',
+          },
+        ],
+      },
+      {
+        id: 'mod-py-3',
+        weekLabel: 'Week 4',
+        dayRange: 'Days 23–30',
+        title: 'Exploratory Analysis & Visual Storytelling',
+        description: 'Turn cleaned query outputs into clear stakeholder insights.',
+        status: 'upcoming',
+        completedTopics: 0,
+        totalTopics: 2,
+        estimatedHours: 7,
+        tasks: [
+          {
+            id: 'py3-t1',
+            title: 'Create weekly trend notebook with clean chart annotations',
+            durationMinutes: 45,
+            type: 'Project',
+            completed: false,
+          },
+          {
+            id: 'py3-t2',
+            title: 'Review metric definition & data sanity checklist',
+            durationMinutes: 20,
+            type: 'Quiz',
+            completed: false,
+          },
+        ],
+        resources: [
+          {
+            id: 'res-py-3',
+            title: 'Designing Clear Analytical Charts',
+            type: 'Guide',
+            duration: '20 min read',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'roadmap-ui-systems',
+    title: 'Design Systems & Figma Foundations',
+    category: 'UI/UX Design',
+    goal: 'Improve product UI craft, visual hierarchy, and spacing consistency',
+    level: 'Beginner',
+    progress: 100,
+    completedTasks: 3,
+    totalTasks: 3,
+    durationDays: 30,
+    currentDay: 30,
+    status: 'completed',
+    modules: [
+      {
+        id: 'mod-ui-1',
+        weekLabel: 'Weeks 1–4',
+        dayRange: 'Days 1–30',
+        title: 'Typography, Grid Rhythm & Component Tokens',
+        description: 'Consistent visual hierarchy and reusable Figma component libraries.',
+        status: 'completed',
+        completedTopics: 3,
+        totalTopics: 3,
+        estimatedHours: 16,
+        tasks: [
+          {
+            id: 'ui1-t1',
+            title: 'Define 8px spacing scale & typographic hierarchy tokens',
+            durationMinutes: 35,
+            type: 'Practice',
+            completed: true,
+          },
+          {
+            id: 'ui1-t2',
+            title: 'Create auto-layout card & navigation variants in Figma',
+            durationMinutes: 45,
+            type: 'Project',
+            completed: true,
+          },
+          {
+            id: 'ui1-t3',
+            title: 'Verify WCAG AA contrast ratios across light & mint surfaces',
+            durationMinutes: 25,
+            type: 'Practice',
+            completed: true,
+          },
+        ],
+        resources: [
+          {
+            id: 'res-ui-1',
+            title: 'Accessible Color Contrast & Design Tokens Guide',
+            type: 'Guide',
+            duration: '25 min read',
+          },
+        ],
+      },
+    ],
+  },
+]
+
+export const INITIAL_DAILY_TASKS: LearningTask[] = [
+  {
+    id: 'task-1',
+    title: 'Build accessible keyboard navigation for modal & drawer patterns',
+    roadmapTitle: 'Modern React & TypeScript Track',
+    durationMinutes: 35,
+    category: 'Web Development',
+    type: 'Practice',
+    completed: true,
+    dueLabel: 'Completed today',
+  },
+  {
+    id: 'task-2',
+    title: 'Read: Avoiding unnecessary re-renders with stable state boundaries',
+    roadmapTitle: 'Modern React & TypeScript Track',
+    durationMinutes: 20,
+    category: 'Web Development',
+    type: 'Reading',
+    completed: false,
+    dueLabel: 'Due today · 6:00 PM',
+  },
+  {
+    id: 'task-3',
+    title: 'Mini-project: Refactor dashboard cards into typed composable primitives',
+    roadmapTitle: 'Modern React & TypeScript Track',
+    durationMinutes: 45,
+    category: 'Architecture',
+    type: 'Project',
+    completed: false,
+    dueLabel: 'Due today · 8:30 PM',
+  },
+  {
+    id: 'task-4',
+    title: 'Checkpoint quiz: TypeScript discriminated unions & narrowing',
+    roadmapTitle: 'Modern React & TypeScript Track',
+    durationMinutes: 15,
+    category: 'TypeScript',
+    type: 'Quiz',
+    completed: false,
+    dueLabel: 'Optional bonus',
+  },
+]
+
+export const WEEKLY_ACTIVITY_DATA: WeeklyActivityPoint[] = [
+  { day: 'Mon', minutes: 55, target: 60, tasksCompleted: 2 },
+  { day: 'Tue', minutes: 70, target: 60, tasksCompleted: 3 },
+  { day: 'Wed', minutes: 45, target: 60, tasksCompleted: 2 },
+  { day: 'Thu', minutes: 80, target: 60, tasksCompleted: 3 },
+  { day: 'Fri', minutes: 65, target: 60, tasksCompleted: 2 },
+  { day: 'Sat', minutes: 95, target: 60, tasksCompleted: 4 },
+  { day: 'Sun', minutes: 50, target: 60, tasksCompleted: 2 },
+]
+
+export const SKILL_BREAKDOWN: SkillBreakdownItem[] = [
+  { skill: 'TypeScript & Type Safety', progress: 82, hoursSpent: 14.5 },
+  { skill: 'React Component Patterns', progress: 74, hoursSpent: 12.0 },
+  { skill: 'Responsive UI & Tailwind', progress: 88, hoursSpent: 9.5 },
+  { skill: 'Testing & Accessibility', progress: 42, hoursSpent: 6.5 },
+]
+
+export const UPCOMING_MILESTONES: UpcomingMilestone[] = [
+  {
+    id: 'mile-1',
+    title: 'Complete Accessible Design Systems Module',
+    roadmapTitle: 'Modern React & TypeScript Track',
+    dueLabel: 'In 4 days',
+    estimatedTime: '2.5 hrs remaining',
+    status: 'in_progress',
+  },
+  {
+    id: 'mile-2',
+    title: 'SQL Window Functions Practice Lab',
+    roadmapTitle: 'Applied Python & SQL Foundations',
+    dueLabel: 'This weekend',
+    estimatedTime: '1.5 hrs',
+    status: 'upcoming',
+  },
+  {
+    id: 'mile-3',
+    title: 'Capstone SaaS Dashboard Kickoff',
+    roadmapTitle: 'Modern React & TypeScript Track',
+    dueLabel: 'Week 7',
+    estimatedTime: '14 hrs total',
+    status: 'upcoming',
+  },
+]
+
+export const RECENT_ACTIVITY: RecentActivityItem[] = [
+  {
+    id: 'act-1',
+    action: 'Completed practice session',
+    detail: 'Accessible keyboard navigation for modal & drawer patterns',
+    timestamp: '2 hours ago',
+    kind: 'completed',
+  },
+  {
+    id: 'act-2',
+    action: 'Reached 12-day study streak',
+    detail: 'Met daily 45+ minute consistency target',
+    timestamp: 'Yesterday',
+    kind: 'milestone',
+  },
+  {
+    id: 'act-3',
+    action: 'Finished Module 2',
+    detail: 'State Management, Routing & Form Validation',
+    timestamp: '3 days ago',
+    kind: 'roadmap',
+  },
+]
+
+export const SAMPLE_ASSISTANT_MESSAGES: AssistantMessage[] = [
+  {
+    id: 'msg-1',
+    role: 'assistant',
+    content:
+      'Welcome to the SkillPilot AI Learning Assistant demo. Once Gemini AI and Supabase Edge Functions are connected in a later stage, you can ask questions about your roadmap modules, rebalance daily study time, and get targeted practice explanations here.',
+    timestamp: '09:30 AM',
+  },
+  {
+    id: 'msg-2',
+    role: 'user',
+    content:
+      'How should I balance TypeScript practice with building my portfolio project this week?',
+    timestamp: '09:32 AM',
+  },
+  {
+    id: 'msg-3',
+    role: 'assistant',
+    content:
+      'Sample study tip: Spend 20 minutes reviewing discriminated union narrowing first, then apply those exact typed props inside your dashboard card refactor during your 45-minute project block.',
+    timestamp: '09:32 AM',
+  },
+]
