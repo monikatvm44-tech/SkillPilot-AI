@@ -16,7 +16,7 @@ import { TasksPage } from './pages/dashboard/TasksPage'
 
 export function App() {
   return (
-    <BrowserRouter basename="/SkillPilot-AI">
+    <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
